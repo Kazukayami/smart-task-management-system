@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Smart Task Manager{% endblock %}
+{% block content %}
+<section class="dashboard-header">
+    <div>
+        <h1>Tasks</h1>
+        <p class="muted">Plan, update, and track progress with live notifications.</p>
+    </div>
+    <div id="liveStatus" class="live-status">Connecting...</div>
+</section>
+
+<section class="analytics-grid" id="analyticsGrid">
+    <article><span>Total Tasks</span><strong data-key="total_tasks">{{ analytics.total_tasks }}</strong></article>
+    <article><span>Completed</span><strong data-key="completed_tasks">{{ analytics.completed_tasks }}</strong></article>
+    <article><span>Pending</span><strong data-key="pending_tasks">{{ analytics.pending_tasks }}</strong></article>
+    <article><span>Completion</span><strong data-key="completion_percentage">{{ analytics.completion_percentage }}%</strong></article>
+</section>
+
+<section class="workspace-grid">
+    <form id="taskForm" class="task-form">
+        <h2>Add task</h2>
+        <label>Title
+            <input type="text" name="title" required>
+        </label>
+        <label>Description
+            <textarea name="description" rows="4"></textarea>
+        </label>
+        <div class="form-row">
+            <label>Priority
+                <select name="priority">
+                    <option>Low</option>
+                    <option selected>Medium</option>
+                    <option>High</option>
+                </select>
+            </label>
+            <label>Status
+                <select name="status">
+                    <option selected>Pending</option>
+                    <option>In Progress</option>
+                    <option>Completed</option>
+                </select>
+            </label>
+        </div>
+        <button type="submit">Add Task</button>
+    </form>
+
+    <section class="task-list">
+        <h2>Task list</h2>
+        <div id="tasks">
+            {% for task in tasks %}
+                <article class="task-card" data-task-id="{{ task.id }}">
+                    <div>
+                        <h3>{{ task.title }}</h3>
+                        <p>{{ task.description or "No description" }}</p>
+                    </div>
+                    <div class="task-meta">
+                        <span class="priority {{ task.priority|lower }}">{{ task.priority }}</span>
+                        <select class="status-select" data-id="{{ task.id }}">
+                            {% for status in ["Pending", "In Progress", "Completed"] %}
+                                <option value="{{ status }}" {% if task.status == status %}selected{% endif %}>{{ status }}</option>
+                            {% endfor %}
+                        </select>
+                        <button class="delete-btn" data-id="{{ task.id }}">Delete</button>
+                    </div>
+                </article>
+            {% else %}
+                <p class="empty-state">No tasks yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+</section>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/tasks.js') }}"></script>
+{% endblock %}
+
