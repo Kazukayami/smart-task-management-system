@@ -10,7 +10,7 @@ A Python Flask web application for managing tasks with authentication, PostgreSQ
 - Task fields: title, description, priority, status, and created date
 - Analytics built with Pandas and NumPy
 - WebSocket notifications for live task updates
-- Clean responsive HTML/CSS dashboard
+- Classy responsive dashboard with personalized greeting, progress focus panel, search, filters, and toast feedback
 
 ## Tech Stack
 
@@ -125,4 +125,3 @@ Allowed statuses: `Pending`, `In Progress`, `Completed`.
 - `database/schema.sql`
 - `README.md` setup steps
 - 2-3 minute demo video showing registration, login, task CRUD, analytics, and live updates
-

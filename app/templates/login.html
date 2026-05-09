@@ -5,7 +5,7 @@
     <h1>Welcome back</h1>
     <form method="post" class="stack">
         <label>Email
-            <input type="email" name="email" required>
+            <input type="text" name="email" inputmode="email" autocomplete="email" required>
         </label>
         <label>Password
             <input type="password" name="password" required>
@@ -15,4 +15,3 @@
     <p>New here? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
 </section>
 {% endblock %}
-
